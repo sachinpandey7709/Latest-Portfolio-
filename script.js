@@ -226,3 +226,81 @@ console.log(
     "background: #00e6c3; color: #003b35; font-size: 16px; font-weight: bold; padding: 10px;"
 
 );
+
+/* ================= CONTACT FORM ================= */
+
+const contactForm = document.getElementById("contactForm");
+
+const submitBtn = document.getElementById("submitBtn");
+
+const formMessage = document.getElementById("formMessage");
+
+const messageInput = document.getElementById("message");
+
+const charCount = document.getElementById("charCount");
+
+
+/* CHARACTER COUNTER */
+
+messageInput.addEventListener("input", function () {
+
+    charCount.textContent =
+        messageInput.value.length + " / 1000";
+
+});
+
+
+/* FORM SUBMISSION */
+
+contactForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    submitBtn.disabled = true;
+
+    submitBtn.textContent = "Sending...";
+
+    formMessage.textContent = "";
+
+    try {
+
+        const formData = new FormData(contactForm);
+
+        const response = await fetch(
+            "https://api.web3forms.com/submit",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+
+            formMessage.textContent =
+                "Thank you! Your message has been sent successfully.";
+
+            contactForm.reset();
+
+            charCount.textContent = "0 / 1000";
+
+        } else {
+
+            formMessage.textContent =
+                result.message || "Message sending failed. Please try again.";
+
+        }
+
+    } catch (error) {
+
+        formMessage.textContent =
+            "Something went wrong. Please try again.";
+
+    }
+
+    submitBtn.disabled = false;
+
+    submitBtn.textContent = "Send Message ↗";
+
+});
