@@ -880,47 +880,95 @@
                 </div>
 
 
-                <form class="contact-form" id="contactForm">
-                    <input type="hidden"
-                   name="access_key"
-                   value="ae488f0f-800e-42ef-8133-6fb99b865b42">
+                <!-- ================= CONTACT FORM ================= -->
 
-                    <div class="input-row">
+<form class="contact-form"
+      id="contactForm"
+      action="https://api.web3forms.com/submit"
+      method="POST">
 
-                        <input type="text"
-                            placeholder="Your Name"
-                            name="name"
-                            required>
+    <!-- Web3Forms Access Key -->
+    <input type="hidden"
+           name="access_key"
+           value="ae488f0f-800e-42ef-8133-6fb99b865b42">
 
-                        <input type="email"
-                            placeholder="Your Email"
-                            name="email"
-                            required>
+    <!-- Email Subject -->
+    <input type="hidden"
+           name="subject"
+           value="New Message from SKP Official Portfolio">
 
-                    </div>
+    <!-- Bot Protection -->
+    <input type="checkbox"
+           name="botcheck"
+           style="display:none;">
 
+    <!-- Name and Email -->
+    <div class="input-row">
 
-                    <input type="text"
-                        placeholder="Subject"
-                        name="subject"
-                        required>
+        <input type="text"
+               placeholder="Your Name"
+               name="name"
+               autocomplete="name"
+               required>
 
+        <input type="email"
+               placeholder="Your Email"
+               name="email"
+               autocomplete="email"
+               required>
 
-                    <textarea
-                        placeholder="Your Message"
-                        name="message"
-                        rows="6"
-                        required></textarea>
+    </div>
 
+    <!-- Phone -->
+    <input type="tel"
+           placeholder="Your Phone Number"
+           name="phone"
+           pattern="[0-9]{10}"
+           maxlength="10"
+           minlength="10"
+           inputmode="numeric"
+           required>
 
-                    <button type="submit" class="primary-btn">
+    <!-- Location -->
+    <input type="text"
+           placeholder="Your Location"
+           name="location"
+           required>
 
-                        Send Message ↗
+    <!-- Visible Subject -->
+    <input type="text"
+           placeholder="Subject"
+           name="message_subject"
+           required>
 
-                    </button>
+    <!-- Message -->
+    <textarea
+        id="message"
+        name="message"
+        placeholder="Your Message"
+        rows="6"
+        minlength="10"
+        maxlength="1000"
+        required></textarea>
 
-                </form>
+    <!-- Character Counter -->
+    <div class="message-counter">
+        <span id="charCount">0 / 1000</span>
+    </div>
 
+    <!-- Submit Button -->
+    <button type="submit"
+            class="primary-btn"
+            id="submitBtn">
+
+        Send Message ↗
+
+    </button>
+
+    <!-- Success / Error Message -->
+    <p id="formMessage" role="status" aria-live="polite"></p>
+
+</form>
             </div>
 
         </section>
