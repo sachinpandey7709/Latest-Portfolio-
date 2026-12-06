@@ -312,43 +312,25 @@ contactForm.addEventListener("submit", async function (event) {
 document.addEventListener("DOMContentLoaded", function () {
 
     const messageInput = document.getElementById("message");
-
     const charCount = document.getElementById("charCount");
 
-    if (!messageInput || !charCount) {
-
-        console.error("Message or Character Counter not found!");
-
-        return;
-
-    }
+    if (!messageInput || !charCount) return;
 
     function updateCharacterCount() {
 
-        const currentLength = messageInput.value.length;
+        const length = messageInput.value.length;
 
-        charCount.textContent = `${currentLength} / 1000`;
+        charCount.textContent = `${length} / 1000`;
 
     }
 
-    // Count while typing and deleting
-
+    // Typing and deleting both
     messageInput.addEventListener("input", updateCharacterCount);
 
-    // Initial count
+    // Reset counter when message is cleared
+    messageInput.addEventListener("change", updateCharacterCount);
 
+    // Initial count
     updateCharacterCount();
 
 });
-
-const messageInput = document.getElementById("message");
-const charCount = document.getElementById("charCount");
-
-if (messageInput && charCount) {
-
-    messageInput.addEventListener("input", function () {
-
-        charCount.textContent =
-            `${messageInput.value.length} / 1000`;
-
-    });
