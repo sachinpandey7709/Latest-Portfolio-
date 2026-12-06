@@ -306,17 +306,22 @@ contactForm.addEventListener("submit", async function (event) {
 });
 
 // ==========================================
-// MESSAGE CHARACTER COUNTER
+// LIVE MESSAGE CHARACTER COUNTER
 // ==========================================
 
-document.addEventListener("DOMContentLoaded", function () {
+function initializeCharacterCounter() {
 
     const messageInput = document.getElementById("message");
     const charCount = document.getElementById("charCount");
+    const contactForm = document.getElementById("contactForm");
 
-    if (!messageInput || !charCount) return;
+    if (!messageInput || !charCount) {
+        console.error("Message textarea or counter not found!");
+        return;
+    }
 
-    function updateCharacterCount() {
+    // Update counter
+    function updateCounter() {
 
         const length = messageInput.value.length;
 
@@ -324,13 +329,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // Typing and deleting both
-    messageInput.addEventListener("input", updateCharacterCount);
+    // Typing and deleting
+    messageInput.addEventListener("input", updateCounter);
 
-    // Reset counter when message is cleared
-    messageInput.addEventListener("change", updateCharacterCount);
+    // Reset counter after form reset
+    if (contactForm) {
+        contactForm.addEventListener("reset", function () {
+            setTimeout(updateCounter, 0);
+        });
+    }
 
     // Initial count
-    updateCharacterCount();
+    updateCounter();
+}
 
-});
+// Run after HTML loads
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeCharacterCounter);
+} else {
+    initializeCharacterCounter();
+}
