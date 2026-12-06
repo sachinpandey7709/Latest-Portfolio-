@@ -1835,3 +1835,56 @@ img {
         height: 310px !important;
     }
 }
+/* ===== COMPLETE GREEN BORDER REMOVAL ===== */
+
+.home-image {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.home-image::before,
+.home-image::after,
+.profile-frame::before,
+.profile-frame::after,
+.image-circle,
+.image-circle::before,
+.image-circle::after {
+    display: none !important;
+    content: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.profile-frame {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    filter: none !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+}
+
+.profile-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+    border-radius: 50% !important;
+}
+
+/* Remove additional glow and ring effects */
+
+.home-image *,
+.profile-frame * {
+    outline: none !important;
+}
+
+.home-image .image-circle {
+    display: none !important;
+}
