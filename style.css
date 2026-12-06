@@ -1775,3 +1775,63 @@ img {
         height: 300px;
     }
 }
+/* ===== REMOVE ALL GREEN CIRCLE EFFECTS ===== */
+
+.image-circle {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+.home-image::before,
+.home-image::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* ===== PROFILE PHOTO ===== */
+
+.profile-frame {
+    width: 430px !important;
+    height: 430px !important;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    border-radius: 50% !important;
+    overflow: hidden !important;
+
+    background: transparent !important;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    z-index: 10;
+}
+
+.profile-frame img {
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: contain !important;
+    object-position: center center !important;
+
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+
+    border-radius: 50% !important;
+    background: transparent !important;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 550px) {
+    .profile-frame {
+        width: 310px !important;
+        height: 310px !important;
+    }
+}
