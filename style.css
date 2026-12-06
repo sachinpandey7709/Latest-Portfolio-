@@ -1888,3 +1888,36 @@ img {
 .home-image .image-circle {
     display: none !important;
 }
+/* REMOVE GREEN CIRCLE COMPLETELY */
+
+.image-circle,
+.home-image::before,
+.home-image::after {
+    display: none !important;
+}
+
+/* ONLY PROFILE IMAGE */
+
+.profile-frame {
+    width: 430px !important;
+    height: 430px !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    filter: none !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+}
+
+.profile-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+}
