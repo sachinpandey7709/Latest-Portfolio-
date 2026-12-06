@@ -340,3 +340,15 @@ document.addEventListener("DOMContentLoaded", function () {
     updateCharacterCount();
 
 });
+
+const messageInput = document.getElementById("message");
+const charCount = document.getElementById("charCount");
+
+if (messageInput && charCount) {
+
+    messageInput.addEventListener("input", function () {
+
+        charCount.textContent =
+            `${messageInput.value.length} / 1000`;
+
+    });
