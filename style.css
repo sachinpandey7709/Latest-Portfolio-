@@ -1668,3 +1668,67 @@ img {
 .image-circle {
     animation: glow 4s infinite;
 }
+/* ================= PROFILE IMAGE ================= */
+
+.home-image {
+    width: 43%;
+    min-height: 520px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.image-circle {
+    position: absolute;
+    width: 410px;
+    height: 410px;
+    background: #b5ff35;
+    border-radius: 50%;
+    filter: blur(1px);
+}
+
+.profile-frame {
+    width: 390px;
+    height: 390px;
+    position: relative;
+    z-index: 2;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid rgba(181, 255, 53, 0.8);
+    background: #064a42;
+}
+
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 15%;
+    border-radius: 50%;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 850px) {
+    .home-image {
+        width: 100%;
+        min-height: 450px;
+    }
+}
+
+@media (max-width: 550px) {
+    .profile-frame {
+        width: 290px;
+        height: 290px;
+    }
+
+    .image-circle {
+        width: 310px;
+        height: 310px;
+    }
+
+    .home-image {
+        min-height: 350px;
+    }
+}
